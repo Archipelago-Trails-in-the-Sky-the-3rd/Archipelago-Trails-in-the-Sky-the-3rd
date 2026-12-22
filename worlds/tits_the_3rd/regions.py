@@ -35,10 +35,6 @@ def create_regions(multiworld: MultiWorld, player: int):
     create_region(multiworld, player, RegionName.warp_menu)
     create_region(multiworld, player, RegionName.lusitania)
     create_region(multiworld, player, RegionName.hermit_garden)
-    create_region(multiworld, player, RegionName.jade_corridor_start)
-    create_region(multiworld, player, RegionName.jade_corridor_expansion_area_1)
-    create_region(multiworld, player, RegionName.jade_corridor_expansion_area_2)
-    create_region(multiworld, player, RegionName.jade_corridor_arseille)
     create_region(multiworld, player, RegionName.level_90)
     create_region(multiworld, player, RegionName.level_95)
     create_region(multiworld, player, RegionName.level_103)
@@ -48,6 +44,12 @@ def create_regions(multiworld: MultiWorld, player: int):
     create_region(multiworld, player, RegionName.level_124)
     create_region(multiworld, player, RegionName.level_133)
     create_region(multiworld, player, RegionName.level_136)
+
+    create_region(multiworld, player, RegionName.jade_corridor_start)
+    create_region(multiworld, player, RegionName.jade_corridor_expansion_area_1)
+    create_region(multiworld, player, RegionName.jade_corridor_expansion_area_2)
+    create_region(multiworld, player, RegionName.jade_corridor_arseille)
+    create_region(multiworld, player, RegionName.jade_corridor_post_boss)
 
     create_region(multiworld, player, RegionName.day_grancel_south)
     create_region(multiworld, player, RegionName.day_grancel_north)
@@ -64,14 +66,16 @@ def create_regions(multiworld: MultiWorld, player: int):
     create_region(multiworld, player, RegionName.grancel_arena_post_miniboss)
     create_region(multiworld, player, RegionName.grancel_castle)
     create_region(multiworld, player, RegionName.grancel_castle_basement)
+    create_region(multiworld, player, RegionName.grancel_castle_basement_post_boss)
 
     create_region(multiworld, player, RegionName.silver_road)
+    create_region(multiworld, player, RegionName.silver_road_post_boss)
     create_region(multiworld, player, RegionName.golden_road)
+    create_region(multiworld, player, RegionName.golden_road_post_boss)
     create_region(multiworld, player, RegionName.regroup_area)
 
 
-def connect_regions(multiworld: MultiWorld, player: int):
-    """Connect AP regions for Trails in the Sky the 3rd"""
+def connect_meta_regions(multiworld: MultiWorld, player: int):
     # fmt: off
     connect_region(
         multiworld,
@@ -106,6 +110,57 @@ def connect_regions(multiworld: MultiWorld, player: int):
         RegionName.hermit_garden
     )
 
+    # Assuming no progression balancing for now:
+    connect_region(multiworld, player, RegionName.hermit_garden, RegionName.level_90)
+
+    for region in chapter_1_combat_regions:
+        connect_region(multiworld, player, region, RegionName.level_90)
+        connect_region(multiworld, player, region, RegionName.level_95)
+
+    for region in chapter_2_combat_regions:
+        connect_region(multiworld, player, region, RegionName.level_103)
+        connect_region(multiworld, player, region, RegionName.level_105)
+
+    # Assume the warp menu is always reachable, but add access rules to specific warps.
+    connect_region(
+        multiworld,
+        player,
+        RegionName.menu,
+        RegionName.warp_menu
+    )
+    connect_region(
+        multiworld,
+        player,
+        RegionName.warp_menu,
+        RegionName.hermit_garden,
+        lambda state: state.can_reach_region(RegionName.hermit_garden, player)
+    )
+    connect_region(
+        multiworld,
+        player,
+        RegionName.warp_menu,
+        RegionName.jade_corridor_start,
+        lambda state: state.can_reach_region(RegionName.jade_corridor_start, player)
+    )  # Jade Corridor Moon Door 1
+    connect_region(  # Jade Corridor first warp + Sun Door One
+        multiworld,
+        player,
+        RegionName.warp_menu,
+        RegionName.jade_corridor_expansion_area_1,
+        lambda state: state.can_reach_region(RegionName.jade_corridor_expansion_area_1, player)
+    )
+    connect_region(  # Jade Corridor second warp
+        multiworld,
+        player,
+        RegionName.warp_menu,
+        RegionName.jade_corridor_expansion_area_2,
+        lambda state: state.can_reach_region(RegionName.jade_corridor_expansion_area_2, player)
+    )
+    # fmt: on
+
+
+def connect_chapter1_regions(multiworld: MultiWorld, player: int):
+    # fmt: off
     connect_region(
         multiworld,
         player,
@@ -147,23 +202,19 @@ def connect_regions(multiworld: MultiWorld, player: int):
         player,
         RegionName.jade_corridor_arseille,
         RegionName.jade_corridor_expansion_area_1,
-    )
-
+    ) 
     connect_region(
         multiworld,
         player,
         RegionName.jade_corridor_expansion_area_2,
-        RegionName.day_grancel_south,
-        lambda state: state.has_all([ItemName.day_grancel_south_unlock, ItemName.chapter_1_cleared], player)
-    )
-    connect_region(
-        multiworld,
-        player,
-        RegionName.day_grancel_south,
-        RegionName.jade_corridor_expansion_area_2,
-        lambda state: state.has(ItemName.jade_corridor_unlock_2, player, 1)
-    )
+        RegionName.jade_corridor_post_boss,
+        lambda state: state.has(ItemName.chapter_1_cleared, player)
+    ) 
+    # fmt: on
 
+
+def connect_chapter2_regions(multiworld: MultiWorld, player: int):
+    # fmt: off
     connect_region(
         multiworld,
         player,
@@ -274,21 +325,6 @@ def connect_regions(multiworld: MultiWorld, player: int):
         RegionName.night_grancel_south,
         RegionName.day_grancel_south,
         lambda state: state.has(ItemName.day_grancel_south_unlock, player, 1)
-    )
-
-    connect_region(
-        multiworld,
-        player,
-        RegionName.jade_corridor_expansion_area_2,
-        RegionName.night_grancel_south,
-        lambda state: state.has_all([ItemName.night_grancel_south_unlock, ItemName.chapter_1_cleared], player)
-    )
-    connect_region(
-        multiworld,
-        player,
-        RegionName.night_grancel_south,
-        RegionName.jade_corridor_expansion_area_2,
-        lambda state: state.has(ItemName.jade_corridor_unlock_2, player, 1)
     )
 
     connect_region(
@@ -407,12 +443,7 @@ def connect_regions(multiworld: MultiWorld, player: int):
         player,
         RegionName.grancel_arena,
         RegionName.grancel_arena_post_miniboss,
-    )
-    connect_region(
-        multiworld,
-        player,
-        RegionName.grancel_arena_post_miniboss,
-        RegionName.grancel_arena,
+        lambda state: state.has(ItemName.grancel_arena_boss_cleared, player, 1)
     )
 
     connect_region(
@@ -444,44 +475,31 @@ def connect_regions(multiworld: MultiWorld, player: int):
         RegionName.grancel_castle,
         lambda state: state.has(ItemName.grancel_castle_unlock, player, 1)
     )
+    connect_region(
+        multiworld,
+        player,
+        RegionName.grancel_castle_basement,
+        RegionName.grancel_castle_basement_post_boss,
+        lambda state: state.has(ItemName.chapter_2_cleared, player, 1)
+    )    
+    # fmt: on
 
-    connect_region(
-        multiworld,
-        player,
-        RegionName.grancel_castle_basement,
-        RegionName.silver_road,
-    )
-    connect_region(
-        multiworld,
-        player,
-        RegionName.silver_road,
-        RegionName.grancel_castle_basement,
-    )
 
-    connect_region(
-        multiworld,
-        player,
-        RegionName.grancel_castle_basement,
-        RegionName.golden_road,
-    )
-    connect_region(
-        multiworld,
-        player,
-        RegionName.golden_road,
-        RegionName.grancel_castle_basement,
-    )
-
+def connect_chapter3_regions(multiworld: MultiWorld, player: int, optional_boss_fights: bool):
+    # fmt: off
     connect_region(
         multiworld,
         player,
         RegionName.golden_road,
         RegionName.regroup_area,
+        lambda state: state.has(ItemName.regroup_area_unlock, player) and state.has(ItemName.chapter_3_golden_road_cleared, player) if not optional_boss_fights else True
     )
     connect_region(
         multiworld,
         player,
         RegionName.regroup_area,
         RegionName.golden_road,
+        lambda state: state.has(ItemName.golden_road_unlock, player) and state.has(ItemName.chapter_3_golden_road_cleared, player) if not optional_boss_fights else True
     )
 
     connect_region(
@@ -489,57 +507,102 @@ def connect_regions(multiworld: MultiWorld, player: int):
         player,
         RegionName.silver_road,
         RegionName.regroup_area,
+        lambda state: state.has(ItemName.regroup_area_unlock, player) and state.has(ItemName.chapter_3_silver_road_cleared, player) if not optional_boss_fights else True
     )
     connect_region(
         multiworld,
         player,
         RegionName.regroup_area,
         RegionName.silver_road,
+        lambda state: state.has(ItemName.silver_road_unlock, player) and state.has(ItemName.chapter_3_silver_road_cleared, player) if not optional_boss_fights else True
     )
 
-    # Assume the warp menu is always reachable, but add access rules to specific warps.
     connect_region(
         multiworld,
         player,
-        RegionName.menu,
-        RegionName.warp_menu
+        RegionName.silver_road,
+        RegionName.silver_road_post_boss,
+        lambda state: state.has(ItemName.chapter_3_silver_road_cleared, player)
     )
     connect_region(
         multiworld,
         player,
-        RegionName.warp_menu,
-        RegionName.hermit_garden,
-        lambda state: state.can_reach_region(RegionName.hermit_garden, player)
-    )
+        RegionName.golden_road,
+        RegionName.golden_road_post_boss,
+        lambda state: state.has(ItemName.chapter_3_golden_road_cleared, player)
+    )      
+    # fmt: on
+
+
+def connect_regions(multiworld: MultiWorld, player: int, optional_boss_fights: bool):
+    """Connect AP regions for Trails in the Sky the 3rd"""
+    # fmt: off
+    connect_meta_regions(multiworld, player)
+    connect_chapter1_regions(multiworld, player)
+    connect_chapter2_regions(multiworld, player)
+    connect_chapter3_regions(multiworld, player, optional_boss_fights)
+
+    # TODO: Rework these once out of order region is a thing
+    # Jade Corridor to Day Grancel
     connect_region(
         multiworld,
         player,
-        RegionName.warp_menu,
-        RegionName.jade_corridor_start,
-        lambda state: state.can_reach_region(RegionName.jade_corridor_start, player)
-    )  # Jade Corridor Moon Door 1
-    connect_region(  # Jade Corridor first warp + Sun Door One
-        multiworld,
-        player,
-        RegionName.warp_menu,
-        RegionName.jade_corridor_expansion_area_1,
-        lambda state: state.can_reach_region(RegionName.jade_corridor_expansion_area_1, player)
-    )
-    connect_region(  # Jade Corridor second warp
-        multiworld,
-        player,
-        RegionName.warp_menu,
         RegionName.jade_corridor_expansion_area_2,
-        lambda state: state.can_reach_region(RegionName.jade_corridor_expansion_area_2, player)
+        RegionName.day_grancel_south,
+        lambda state: state.has(ItemName.day_grancel_south_unlock, player) and state.has(ItemName.chapter_1_cleared, player) if not optional_boss_fights else True
+    )
+    connect_region(
+        multiworld,
+        player,
+        RegionName.day_grancel_south,
+        RegionName.jade_corridor_expansion_area_2,
+        lambda state: state.has(ItemName.jade_corridor_unlock_2, player, 1)
     )
 
-    # Assuming no progression balancing for now:
-    connect_region(multiworld, player, RegionName.hermit_garden, RegionName.level_90)
+    # Jade Corridor to Night Grancel
+    connect_region(
+        multiworld,
+        player,
+        RegionName.jade_corridor_expansion_area_2,
+        RegionName.night_grancel_south,
+        lambda state: state.has(ItemName.night_grancel_south_unlock, player) and state.has(ItemName.chapter_1_cleared, player) if not optional_boss_fights else True
+    )
+    connect_region(
+        multiworld,
+        player,
+        RegionName.night_grancel_south,
+        RegionName.jade_corridor_expansion_area_2,
+        lambda state: state.has(ItemName.jade_corridor_unlock_2, player, 1)
+    )
 
-    for region in chapter_1_combat_regions:
-        connect_region(multiworld, player, region, RegionName.level_90)
-        connect_region(multiworld, player, region, RegionName.level_95)
+    # Grancel Castle Basement to Silver Road
+    connect_region(
+        multiworld,
+        player,
+        RegionName.grancel_castle_basement,
+        RegionName.silver_road,
+        lambda state: state.has() and state.has(ItemName.chapter_2_cleared, player) if not optional_boss_fights else True
+    )
+    connect_region(
+        multiworld,
+        player,
+        RegionName.silver_road,
+        RegionName.grancel_castle_basement,
+        lambda state: state.has(ItemName.grancel_castle_basement_unlock, player)
+    )
 
-    for region in chapter_2_combat_regions:
-        connect_region(multiworld, player, region, RegionName.level_103)
-        connect_region(multiworld, player, region, RegionName.level_105)
+    # Grancel Castle Basement to Golden Road
+    connect_region(
+        multiworld,
+        player,
+        RegionName.grancel_castle_basement,
+        RegionName.golden_road,
+        lambda state: state.has() and state.has(ItemName.chapter_2_cleared, player) if not optional_boss_fights else True
+    )
+    connect_region(
+        multiworld,
+        player,
+        RegionName.golden_road,
+        RegionName.grancel_castle_basement,
+        lambda state: state.has(ItemName.grancel_castle_basement_unlock, player)
+    )

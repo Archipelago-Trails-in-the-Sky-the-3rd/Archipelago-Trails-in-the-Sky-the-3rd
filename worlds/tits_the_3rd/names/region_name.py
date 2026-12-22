@@ -12,6 +12,7 @@ class RegionName:
     jade_corridor_expansion_area_1 = "Jade Corridor First Expansion Area"
     jade_corridor_expansion_area_2 = "Jade Corridor Second Expansion Area"
     jade_corridor_arseille = "Jade Corridor Airship Arseille"
+    jade_corridor_post_boss = "Jade Corridor Post Boss"
 
     day_grancel_south = "Day Grancel South"
     day_grancel_north = "Day Grancel North"
@@ -28,8 +29,12 @@ class RegionName:
     grancel_arena = "Grancel Arena"
     grancel_arena_post_miniboss = "Grancel Arena Post Miniboss"
     grancel_bobcat = "Grancel Airship Bobcat"
+    grancel_castle_basement_post_boss = "Grancel Castle Basement Post Boss"
+
     silver_road = "Silver Road"
+    silver_road_post_boss = "Silver Road Post Boss"
     golden_road = "Golden Road"
+    golden_road_post_boss = "Golden Road Post Boss"
     regroup_area = "Regroup Area"
 
     level_90 = "Level 90" # Start

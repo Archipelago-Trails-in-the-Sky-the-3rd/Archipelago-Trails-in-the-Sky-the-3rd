@@ -124,24 +124,30 @@ quartz_table: Dict[str, TitsThe3rdItemData] = {
     ItemName.hp_3: TitsThe3rdItemData(602, ItemClassification.useful),
     ItemName.ep_1: TitsThe3rdItemData(603, ItemClassification.useful),
     ItemName.ep_2: TitsThe3rdItemData(604, ItemClassification.useful),
+    ItemName.ep_3: TitsThe3rdItemData(605, ItemClassification.useful),
     ItemName.attack_1: TitsThe3rdItemData(606, ItemClassification.useful),
     ItemName.attack_2: TitsThe3rdItemData(607, ItemClassification.useful),
     ItemName.attack_3: TitsThe3rdItemData(608, ItemClassification.useful),
-    ItemName.defend_1: TitsThe3rdItemData(609, ItemClassification.useful),
-    ItemName.defend_2: TitsThe3rdItemData(610, ItemClassification.useful),
+    ItemName.defense_1: TitsThe3rdItemData(609, ItemClassification.useful),
+    ItemName.defense_2: TitsThe3rdItemData(610, ItemClassification.useful),
+    ItemName.defense_3: TitsThe3rdItemData(611, ItemClassification.useful),
     ItemName.mind_1: TitsThe3rdItemData(612, ItemClassification.useful),
     ItemName.mind_2: TitsThe3rdItemData(613, ItemClassification.useful),
     ItemName.shield_1: TitsThe3rdItemData(615, ItemClassification.useful),
     ItemName.shield_2: TitsThe3rdItemData(616, ItemClassification.useful),
     ItemName.hit_1: TitsThe3rdItemData(618, ItemClassification.useful),
     ItemName.hit_2: TitsThe3rdItemData(619, ItemClassification.useful),
+    ItemName.hit_3: TitsThe3rdItemData(620, ItemClassification.useful),
     ItemName.evade_1: TitsThe3rdItemData(621, ItemClassification.useful),
     ItemName.evade_2: TitsThe3rdItemData(622, ItemClassification.useful),
     ItemName.move_1: TitsThe3rdItemData(624, ItemClassification.useful),
+    ItemName.move_2: TitsThe3rdItemData(625, ItemClassification.useful),
+    ItemName.move_3: TitsThe3rdItemData(626, ItemClassification.useful),
     ItemName.action_1: TitsThe3rdItemData(627, ItemClassification.useful),
     ItemName.action_2: TitsThe3rdItemData(628, ItemClassification.useful),
     ItemName.range_1: TitsThe3rdItemData(630, ItemClassification.useful),
     ItemName.poison: TitsThe3rdItemData(637, ItemClassification.useful),
+    ItemName.mute: TitsThe3rdItemData(641, ItemClassification.useful),
     ItemName.information: TitsThe3rdItemData(657, ItemClassification.useful),
     ItemName.cast_1: TitsThe3rdItemData(710, ItemClassification.useful),
     ItemName.cast_2: TitsThe3rdItemData(711, ItemClassification.useful),
@@ -150,6 +156,7 @@ quartz_table: Dict[str, TitsThe3rdItemData] = {
     ItemName.scent: TitsThe3rdItemData(720, ItemClassification.useful),
     ItemName.eagle_eye: TitsThe3rdItemData(721, ItemClassification.useful),
     ItemName.haze: TitsThe3rdItemData(722, ItemClassification.useful),
+    ItemName.heal: TitsThe3rdItemData(724, ItemClassification.useful),
 }
 
 currency_table: Dict[str, TitsThe3rdItemData] = {
@@ -204,6 +211,9 @@ area_unlock_table: Dict[str, TitsThe3rdItemData] = {  # Item ID is 200000 + flag
     ItemName.grancel_arena_unlock: TitsThe3rdItemData(meta_data_table[ItemName.area_min_id] + 269, ItemClassification.progression),
     ItemName.grancel_castle_unlock: TitsThe3rdItemData(meta_data_table[ItemName.area_min_id] + 268, ItemClassification.progression),
     ItemName.grancel_castle_basement_unlock: TitsThe3rdItemData(meta_data_table[ItemName.area_min_id] + 273, ItemClassification.progression),
+    ItemName.golden_road_unlock: TitsThe3rdItemData(meta_data_table[ItemName.area_min_id] + 275, ItemClassification.progression),
+    ItemName.silver_road_unlock: TitsThe3rdItemData(meta_data_table[ItemName.area_min_id] + 276, ItemClassification.progression),
+    ItemName.regroup_area_unlock: TitsThe3rdItemData(meta_data_table[ItemName.area_min_id] + 277, ItemClassification.progression),
 }
 
 craft_unlock_table: Dict[str, TitsThe3rdItemData] = {  # Item ID is 400000 + character ID
@@ -235,7 +245,7 @@ progressive_weapon_table: Dict[str, TitsThe3rdItemData] = {
     ItemName.progressive_greatsword: TitsThe3rdItemData(meta_data_table[ItemName.progressive_weapon_min_id] + 6, ItemClassification.progression),
     ItemName.progressive_staff: TitsThe3rdItemData(meta_data_table[ItemName.progressive_weapon_min_id] + 7, ItemClassification.progression),
     ItemName.progressive_crossbow: TitsThe3rdItemData(meta_data_table[ItemName.progressive_weapon_min_id] + 8, ItemClassification.progression),
-    ItemName.progressive_templar_sword: TitsThe3rdItemData(meta_data_table[ItemName.progressive_weapon_min_id] + 1, ItemClassification.progression),
+    ItemName.progressive_templar_sword: TitsThe3rdItemData(meta_data_table[ItemName.progressive_weapon_min_id] + 15, ItemClassification.progression),
     ItemName.progressive_orbal_cannon: TitsThe3rdItemData(meta_data_table[ItemName.progressive_weapon_min_id] + 9, ItemClassification.progression),
     ItemName.progressive_rapier: TitsThe3rdItemData(meta_data_table[ItemName.progressive_weapon_min_id] + 10, ItemClassification.progression),
     ItemName.gun_user: TitsThe3rdItemData(meta_data_table[ItemName.progressive_weapon_min_id] + 11, ItemClassification.progression),
@@ -245,9 +255,12 @@ progressive_weapon_table: Dict[str, TitsThe3rdItemData] = {
 }
 
 key_item_table: Dict[str, TitsThe3rdItemData] = {
+    ItemName.augment_optional_boss_fights: TitsThe3rdItemData(50000, ItemClassification.progression),
     ItemName.chapter_1_cleared: TitsThe3rdItemData(500000, ItemClassification.progression),
     ItemName.grancel_arena_boss_cleared: TitsThe3rdItemData(500002, ItemClassification.progression),
     ItemName.chapter_2_cleared: TitsThe3rdItemData(500001, ItemClassification.progression),
+    ItemName.chapter_3_golden_road_cleared: TitsThe3rdItemData(500003, ItemClassification.progression),
+    ItemName.chapter_3_silver_road_cleared: TitsThe3rdItemData(500004, ItemClassification.progression),
     ItemName.entrance_exam_results: TitsThe3rdItemData(831, ItemClassification.progression),
 }
 
@@ -314,6 +327,9 @@ default_character_to_location = {
     ItemName.mueller: LocationName.sealing_stone_mueller,
     ItemName.josette: LocationName.sealing_stone_josette,
     ItemName.joshua: LocationName.sealing_stone_joshua,
+    ItemName.kloe: LocationName.sealing_stone_kloe,
+    ItemName.olivier: LocationName.sealing_stone_olivier,
+    ItemName.zin: LocationName.sealing_stone_zin,
 }
 
 area_flag_to_name = {area_flag.code - meta_data_table[ItemName.area_min_id]: area_name.replace("Area Expansion: ", "") for area_name, area_flag in area_unlock_table.items()}

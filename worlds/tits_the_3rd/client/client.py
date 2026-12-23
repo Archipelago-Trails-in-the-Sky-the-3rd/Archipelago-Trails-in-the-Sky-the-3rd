@@ -171,7 +171,7 @@ class TitsThe3rdContext(CommonContext):
 
         item, item_text = dt_items.create_non_local_item(50000, "Augment: Optional Boss Fights")
         game_items.append(item)
-        game_items_text.append(item)
+        game_items_text.append(item_text)
 
         for location, (player, game, item_id) in self.non_local_locations.items():
             item_name = f"{player}'s {self.item_ap_id_to_name[game][item_id]}"

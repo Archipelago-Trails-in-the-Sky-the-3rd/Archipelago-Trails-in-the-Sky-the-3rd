@@ -191,6 +191,9 @@ character_table: Dict[str, TitsThe3rdItemData] = {
     ItemName.mueller: TitsThe3rdItemData(meta_data_table[ItemName.character_min_id] + 12, ItemClassification.progression),
     ItemName.josette: TitsThe3rdItemData(meta_data_table[ItemName.character_min_id] + 10, ItemClassification.progression),
     ItemName.joshua: TitsThe3rdItemData(meta_data_table[ItemName.character_min_id] + 1, ItemClassification.progression),
+    ItemName.kloe: TitsThe3rdItemData(meta_data_table[ItemName.character_min_id] + 4, ItemClassification.progression),
+    ItemName.olivier: TitsThe3rdItemData(meta_data_table[ItemName.character_min_id] + 3, ItemClassification.progression),
+    ItemName.zin: TitsThe3rdItemData(meta_data_table[ItemName.character_min_id] + 7, ItemClassification.progression),
 }
 
 area_unlock_table: Dict[str, TitsThe3rdItemData] = {  # Item ID is 200000 + flag number
@@ -261,6 +264,7 @@ key_item_table: Dict[str, TitsThe3rdItemData] = {
     ItemName.chapter_2_cleared: TitsThe3rdItemData(500001, ItemClassification.progression),
     ItemName.chapter_3_golden_road_cleared: TitsThe3rdItemData(500003, ItemClassification.progression),
     ItemName.chapter_3_silver_road_cleared: TitsThe3rdItemData(500004, ItemClassification.progression),
+    ItemName.chapter_3_cleared: TitsThe3rdItemData(500005, ItemClassification.progression),
     ItemName.entrance_exam_results: TitsThe3rdItemData(831, ItemClassification.progression),
 }
 

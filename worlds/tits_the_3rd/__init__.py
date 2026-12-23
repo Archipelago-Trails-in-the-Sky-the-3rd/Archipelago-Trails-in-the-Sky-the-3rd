@@ -242,10 +242,16 @@ class TitsThe3rdWorld(World):
         chapter_1_item = self.create_item(ItemName.chapter_1_cleared)
         grancel_arena_boss_defeated_item = self.create_item(ItemName.grancel_arena_boss_cleared)
         chapter_2_item = self.create_item(ItemName.chapter_2_cleared)
-        # TODO: change victory condition
+        chapter_3_golden_road_item = self.create_item(ItemName.chapter_3_golden_road_cleared)
+        chapter_3_silver_road_item = self.create_item(ItemName.chapter_3_silver_road_cleared)
+        chapter_3_item = self.create_item(ItemName.chapter_3_cleared)
+
         self.multiworld.get_location(LocationName.chapter1_boss_defeated, self.player).place_locked_item(chapter_1_item)
         self.multiworld.get_location(LocationName.miniboss_grancel_arena, self.player).place_locked_item(grancel_arena_boss_defeated_item)
         self.multiworld.get_location(LocationName.chapter2_boss_defeated, self.player).place_locked_item(chapter_2_item)
+        self.multiworld.get_location(LocationName.chapter3_golden_road_boss_defeated, self.player).place_locked_item(chapter_3_golden_road_item)
+        self.multiworld.get_location(LocationName.chapter3_silver_road_boss_defeated, self.player).place_locked_item(chapter_3_silver_road_item)
+        self.multiworld.get_location(LocationName.chapter3_cleared, self.player).place_locked_item(chapter_3_item)
 
         itempool = deepcopy(default_item_pool)
 

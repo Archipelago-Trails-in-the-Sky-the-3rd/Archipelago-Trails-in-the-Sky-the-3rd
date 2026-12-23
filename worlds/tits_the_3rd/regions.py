@@ -581,14 +581,13 @@ def connect_regions(multiworld: MultiWorld, player: int, optional_boss_fights: b
         player,
         RegionName.grancel_castle_basement,
         RegionName.silver_road,
-        lambda state: state.has() and state.has(ItemName.chapter_2_cleared, player) if not optional_boss_fights else True
+        lambda state: state.has(ItemName.silver_road_unlock, player) and state.has(ItemName.chapter_2_cleared, player) if not optional_boss_fights else True
     )
     connect_region(
         multiworld,
         player,
         RegionName.silver_road,
         RegionName.grancel_castle_basement,
-        lambda state: state.has(ItemName.grancel_castle_basement_unlock, player)
     )
 
     # Grancel Castle Basement to Golden Road
@@ -597,12 +596,11 @@ def connect_regions(multiworld: MultiWorld, player: int, optional_boss_fights: b
         player,
         RegionName.grancel_castle_basement,
         RegionName.golden_road,
-        lambda state: state.has() and state.has(ItemName.chapter_2_cleared, player) if not optional_boss_fights else True
+        lambda state: state.has(ItemName.golden_road_unlock, player) and state.has(ItemName.chapter_2_cleared, player) if not optional_boss_fights else True
     )
     connect_region(
         multiworld,
         player,
         RegionName.golden_road,
         RegionName.grancel_castle_basement,
-        lambda state: state.has(ItemName.grancel_castle_basement_unlock, player)
     )

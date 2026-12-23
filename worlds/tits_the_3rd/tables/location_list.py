@@ -140,16 +140,16 @@ location_table = dict([
     (LocationName.sealing_stone_zin,                                                        LocationData(907,      CheckTypeName.character,          RegionName.silver_road_post_boss,               ItemName.zin)),
 
     ## Bosses / Generic Location
-    (LocationName.chapter1_boss_defeated,                                                   LocationData(9757,     CheckTypeName.boss,               RegionName.jade_corridor_post_boss,             ItemName.chapter_1_cleared)),
-    (LocationName.chapter1_boss_day_grancel_south_unlock,                                   LocationData(2259,     CheckTypeName.area_unlock,        RegionName.jade_corridor_expansion_area_2,      ItemName.day_grancel_south_unlock)),
-    (LocationName.chapter1_boss_day_grancel_north_unlock,                                   LocationData(2260,     CheckTypeName.area_unlock,        RegionName.jade_corridor_expansion_area_2,      ItemName.day_grancel_north_unlock)),
+    (LocationName.chapter1_boss_defeated,                                                   LocationData(9757,     CheckTypeName.boss,               RegionName.jade_corridor_expansion_area_2,      ItemName.chapter_1_cleared)),
+    (LocationName.chapter1_boss_day_grancel_south_unlock,                                   LocationData(2259,     CheckTypeName.area_unlock,        RegionName.jade_corridor_post_boss,             ItemName.day_grancel_south_unlock)),
+    (LocationName.chapter1_boss_day_grancel_north_unlock,                                   LocationData(2260,     CheckTypeName.area_unlock,        RegionName.jade_corridor_post_boss,             ItemName.day_grancel_north_unlock)),
     (LocationName.miniboss_day_grancel_east_unlock,                                         LocationData(2261,     CheckTypeName.area_unlock,        RegionName.day_grancel_north,                   ItemName.day_grancel_east_unlock)),
     (LocationName.miniboss_grancel_arena,                                                   LocationData(10600,    CheckTypeName.boss,               RegionName.grancel_arena,                       ItemName.grancel_arena_boss_cleared)),
     (LocationName.miniboss_bobcat_unlock,                                                   LocationData(2267,     CheckTypeName.area_unlock,        RegionName.day_grancel_port,                    ItemName.bobcat_unlock)),
     (LocationName.chapter2_grancel_basement_unlock,                                         LocationData(2273,     CheckTypeName.area_unlock,        RegionName.grancel_castle,                      ItemName.grancel_castle_basement_unlock)),
-    (LocationName.chapter2_boss_defeated,                                                   LocationData(274,      CheckTypeName.boss,               RegionName.grancel_castle_basement_post_boss,   ItemName.chapter_2_cleared)),
-    (LocationName.chapter3_golden_road_boss_defeated,                                       LocationData(10247,    CheckTypeName.boss,               RegionName.golden_road_post_boss,               ItemName.chapter_3_golden_road_cleared)),
-    (LocationName.chapter3_silver_road_boss_defeated,                                       LocationData(10250,    CheckTypeName.boss,               RegionName.silver_road_post_boss,               ItemName.chapter_3_silver_road_cleared)),
+    (LocationName.chapter2_boss_defeated,                                                   LocationData(274,      CheckTypeName.boss,               RegionName.grancel_castle_basement,             ItemName.chapter_2_cleared)),
+    (LocationName.chapter3_golden_road_boss_defeated,                                       LocationData(10247,    CheckTypeName.boss,               RegionName.golden_road,                         ItemName.chapter_3_golden_road_cleared)),
+    (LocationName.chapter3_silver_road_boss_defeated,                                       LocationData(10250,    CheckTypeName.boss,               RegionName.silver_road,                         ItemName.chapter_3_silver_road_cleared)),
     (LocationName.chapter3_cleared,                                                         LocationData(10251,    CheckTypeName.boss,               RegionName.regroup_area,                        ItemName.chapter_3_cleared)),
 
     ## Chests

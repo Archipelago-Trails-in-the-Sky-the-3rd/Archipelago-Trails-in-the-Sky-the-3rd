@@ -15,6 +15,10 @@ chapter_2_combat_regions = [
     RegionName.grancel_castle_basement,
 ]
 
+# chapter_3_combat_regions = [
+#     RegionName.regroup_area,
+# ]
+
 
 def create_region(multiworld: MultiWorld, player: int, name: str):
     """Create a region for Trails in the Sky the 3rd"""
@@ -35,10 +39,55 @@ def create_regions(multiworld: MultiWorld, player: int):
     create_region(multiworld, player, RegionName.warp_menu)
     create_region(multiworld, player, RegionName.lusitania)
     create_region(multiworld, player, RegionName.hermit_garden)
+
     create_region(multiworld, player, RegionName.level_90)
+    create_region(multiworld, player, RegionName.level_90_kevin)
+    create_region(multiworld, player, RegionName.level_90_ries)
+    create_region(multiworld, player, RegionName.level_90_tita)
+    create_region(multiworld, player, RegionName.level_90_julia)
+    create_region(multiworld, player, RegionName.level_90_josette)
+    create_region(multiworld, player, RegionName.level_90_mueller)
+    create_region(multiworld, player, RegionName.level_90_joshua)
+    create_region(multiworld, player, RegionName.level_90_kloe)
+    create_region(multiworld, player, RegionName.level_90_olivier)
+    create_region(multiworld, player, RegionName.level_90_zin)
+
     create_region(multiworld, player, RegionName.level_95)
+    create_region(multiworld, player, RegionName.level_95_kevin)
+    create_region(multiworld, player, RegionName.level_95_ries)
+    create_region(multiworld, player, RegionName.level_95_tita)
+    create_region(multiworld, player, RegionName.level_95_julia)
+    create_region(multiworld, player, RegionName.level_95_josette)
+    create_region(multiworld, player, RegionName.level_95_mueller)
+    create_region(multiworld, player, RegionName.level_95_joshua)
+    create_region(multiworld, player, RegionName.level_95_kloe)
+    create_region(multiworld, player, RegionName.level_95_olivier)
+    create_region(multiworld, player, RegionName.level_95_zin)
+
     create_region(multiworld, player, RegionName.level_103)
+    create_region(multiworld, player, RegionName.level_103_kevin)
+    create_region(multiworld, player, RegionName.level_103_ries)
+    create_region(multiworld, player, RegionName.level_103_tita)
+    create_region(multiworld, player, RegionName.level_103_julia)
+    create_region(multiworld, player, RegionName.level_103_josette)
+    create_region(multiworld, player, RegionName.level_103_mueller)
+    create_region(multiworld, player, RegionName.level_103_joshua)
+    create_region(multiworld, player, RegionName.level_103_kloe)
+    create_region(multiworld, player, RegionName.level_103_olivier)
+    create_region(multiworld, player, RegionName.level_103_zin)
+
     create_region(multiworld, player, RegionName.level_105)
+    create_region(multiworld, player, RegionName.level_105_kevin)
+    create_region(multiworld, player, RegionName.level_105_ries)
+    create_region(multiworld, player, RegionName.level_105_tita)
+    create_region(multiworld, player, RegionName.level_105_julia)
+    create_region(multiworld, player, RegionName.level_105_josette)
+    create_region(multiworld, player, RegionName.level_105_mueller)
+    create_region(multiworld, player, RegionName.level_105_joshua)
+    create_region(multiworld, player, RegionName.level_105_kloe)
+    create_region(multiworld, player, RegionName.level_105_olivier)
+    create_region(multiworld, player, RegionName.level_105_zin)
+
     create_region(multiworld, player, RegionName.level_111)
     create_region(multiworld, player, RegionName.level_116)
     create_region(multiworld, player, RegionName.level_124)
@@ -120,6 +169,51 @@ def connect_meta_regions(multiworld: MultiWorld, player: int):
     for region in chapter_2_combat_regions:
         connect_region(multiworld, player, region, RegionName.level_103)
         connect_region(multiworld, player, region, RegionName.level_105)
+
+    connect_region(multiworld, player, RegionName.level_90, RegionName.level_90_kevin, lambda state: state.has(ItemName.kevin, player))
+    connect_region(multiworld, player, RegionName.level_90, RegionName.level_90_ries, lambda state: state.has(ItemName.ries, player))
+    connect_region(multiworld, player, RegionName.level_90, RegionName.level_90_tita, lambda state: state.has(ItemName.tita, player))
+    connect_region(multiworld, player, RegionName.level_90, RegionName.level_90_julia, lambda state: state.has(ItemName.julia, player))
+    connect_region(multiworld, player, RegionName.level_90, RegionName.level_90_josette, lambda state: state.has(ItemName.josette, player))
+    connect_region(multiworld, player, RegionName.level_90, RegionName.level_90_mueller, lambda state: state.has(ItemName.mueller, player))
+    connect_region(multiworld, player, RegionName.level_90, RegionName.level_90_joshua, lambda state: state.has(ItemName.joshua, player))
+    connect_region(multiworld, player, RegionName.level_90, RegionName.level_90_kloe, lambda state: state.has(ItemName.kloe, player))
+    connect_region(multiworld, player, RegionName.level_90, RegionName.level_90_olivier, lambda state: state.has(ItemName.olivier, player))
+    connect_region(multiworld, player, RegionName.level_90, RegionName.level_90_zin, lambda state: state.has(ItemName.zin, player))
+
+    connect_region(multiworld, player, RegionName.level_95, RegionName.level_95_kevin, lambda state: state.has(ItemName.kevin, player))
+    connect_region(multiworld, player, RegionName.level_95, RegionName.level_95_ries, lambda state: state.has(ItemName.ries, player))
+    connect_region(multiworld, player, RegionName.level_95, RegionName.level_95_tita, lambda state: state.has(ItemName.tita, player))
+    connect_region(multiworld, player, RegionName.level_95, RegionName.level_95_julia, lambda state: state.has(ItemName.julia, player))
+    connect_region(multiworld, player, RegionName.level_95, RegionName.level_95_josette, lambda state: state.has(ItemName.josette, player))
+    connect_region(multiworld, player, RegionName.level_95, RegionName.level_95_mueller, lambda state: state.has(ItemName.mueller, player))
+    connect_region(multiworld, player, RegionName.level_95, RegionName.level_95_joshua, lambda state: state.has(ItemName.joshua, player))
+    connect_region(multiworld, player, RegionName.level_95, RegionName.level_95_kloe, lambda state: state.has(ItemName.kloe, player))
+    connect_region(multiworld, player, RegionName.level_95, RegionName.level_95_olivier, lambda state: state.has(ItemName.olivier, player))
+    connect_region(multiworld, player, RegionName.level_95, RegionName.level_95_zin, lambda state: state.has(ItemName.zin, player))
+
+    connect_region(multiworld, player, RegionName.level_103, RegionName.level_103_kevin, lambda state: state.has(ItemName.kevin, player))
+    connect_region(multiworld, player, RegionName.level_103, RegionName.level_103_ries, lambda state: state.has(ItemName.ries, player))
+    connect_region(multiworld, player, RegionName.level_103, RegionName.level_103_tita, lambda state: state.has(ItemName.tita, player))
+    connect_region(multiworld, player, RegionName.level_103, RegionName.level_103_julia, lambda state: state.has(ItemName.julia, player))
+    connect_region(multiworld, player, RegionName.level_103, RegionName.level_103_josette, lambda state: state.has(ItemName.josette, player))
+    connect_region(multiworld, player, RegionName.level_103, RegionName.level_103_mueller, lambda state: state.has(ItemName.mueller, player))
+    connect_region(multiworld, player, RegionName.level_103, RegionName.level_103_joshua, lambda state: state.has(ItemName.joshua, player))
+    connect_region(multiworld, player, RegionName.level_103, RegionName.level_103_kloe, lambda state: state.has(ItemName.kloe, player))
+    connect_region(multiworld, player, RegionName.level_103, RegionName.level_103_olivier, lambda state: state.has(ItemName.olivier, player))
+    connect_region(multiworld, player, RegionName.level_103, RegionName.level_103_zin, lambda state: state.has(ItemName.zin, player))
+
+    connect_region(multiworld, player, RegionName.level_105, RegionName.level_105_kevin, lambda state: state.has(ItemName.kevin, player))
+    connect_region(multiworld, player, RegionName.level_105, RegionName.level_105_ries, lambda state: state.has(ItemName.ries, player))
+    connect_region(multiworld, player, RegionName.level_105, RegionName.level_105_tita, lambda state: state.has(ItemName.tita, player))
+    connect_region(multiworld, player, RegionName.level_105, RegionName.level_105_julia, lambda state: state.has(ItemName.julia, player))
+    connect_region(multiworld, player, RegionName.level_105, RegionName.level_105_josette, lambda state: state.has(ItemName.josette, player))
+    connect_region(multiworld, player, RegionName.level_105, RegionName.level_105_mueller, lambda state: state.has(ItemName.mueller, player))
+    connect_region(multiworld, player, RegionName.level_105, RegionName.level_105_joshua, lambda state: state.has(ItemName.joshua, player))
+    connect_region(multiworld, player, RegionName.level_105, RegionName.level_105_kloe, lambda state: state.has(ItemName.kloe, player))
+    connect_region(multiworld, player, RegionName.level_105, RegionName.level_105_olivier, lambda state: state.has(ItemName.olivier, player))
+    connect_region(multiworld, player, RegionName.level_105, RegionName.level_105_zin, lambda state: state.has(ItemName.zin, player))    
+
 
     # Assume the warp menu is always reachable, but add access rules to specific warps.
     connect_region(

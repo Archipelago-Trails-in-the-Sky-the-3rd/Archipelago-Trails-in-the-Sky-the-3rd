@@ -570,7 +570,11 @@ class TitsThe3rdContext(CommonContext):
                 craft_id = self.slot_data["craft_get_order"][self.game_interface.CHARACTER_ID_TO_NAME[character_id]][craft_idx]
                 result = self.game_interface.give_craft(character_id, craft_id)
             elif meta_data_table[ItemName.area_min_id] <= item_id <= meta_data_table[ItemName.area_max_id]:
-                result = self.game_interface.unlock_area(item_id - meta_data_table[ItemName.area_min_id])
+                area_flag = item_id - meta_data_table[ItemName.area_min_id]
+                if self.game_interface.write_flag(area_flag, True):
+                    result = self.game_interface.give_item(20000 + area_flag, 1)
+                else:
+                    result = False
             elif meta_data_table[ItemName.progressive_weapon_min_id] <= item_id <= meta_data_table[ItemName.progressive_weapon_max_id]:
                 # Figure out how many of this item we've recieved already
                 weapon_idx = 0

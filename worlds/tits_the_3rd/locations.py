@@ -154,6 +154,9 @@ boss_requirements = {
     LocationName.chapter1_boss_defeated: 2,
     LocationName.miniboss_grancel_arena: 3,
     LocationName.chapter2_boss_defeated: 3,
+    LocationName.chapter3_golden_road_boss_defeated: 4,
+    LocationName.chapter3_silver_road_boss_defeated: 4,
+    LocationName.chapter3_cleared: 4,
 }
 
 character_to_weapon = {

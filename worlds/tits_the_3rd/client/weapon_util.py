@@ -8,11 +8,7 @@ from worlds.tits_the_3rd.tables.location_list import location_table
 from worlds.tits_the_3rd.names.region_name import RegionName
 from worlds.tits_the_3rd.util import load_file
 
-region_name_scena_flag = {
-    RegionName.jade_corridor_start: 12400,
-    RegionName.night_grancel_south: 12401,
-    RegionName.golden_road: 274
-}
+region_name_scena_flag = {RegionName.jade_corridor_start: 12400, RegionName.night_grancel_south: 12401, RegionName.grancel_castle_basement_post_boss: 12402}
 
 def _has_user_of_weapon(memory_io, location_name):
     weapon_to_user_mapping = {

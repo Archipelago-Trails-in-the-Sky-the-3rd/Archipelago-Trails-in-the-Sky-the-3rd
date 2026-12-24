@@ -91,7 +91,7 @@ class TitsThe3rdWorld(World):
     def create_regions(self) -> None:
         """Define regions and locations for Trails in the Sky the 3rd AP"""
         create_regions(self.multiworld, self.player)
-        connect_regions(self.multiworld, self.player)
+        connect_regions(self.multiworld, self.player, self.options.optional_boss_fights_option)
         create_locations(self.multiworld, self.player, self.options)
 
     def setup_characters(self, itempool: Counter[str]) -> Counter[str]:
@@ -205,6 +205,9 @@ class TitsThe3rdWorld(World):
         self._set_default_craft_locations_for_character(location_names=location_groups["Renne Crafts"], item_name=ItemName.renne_progressive_craft)
 
     def pre_fill(self) -> None:
+        # Augments
+        if self.options.optional_boss_fights_option:
+            self.multiworld.push_precollected(self.create_item(ItemName.augment_optional_boss_fights))
         # Crafts
         if self.options.craft_placement == CraftPlacement.option_default and self.options.craft_shuffle:
             # Crafts are at their default locations, but which craft is given is randomized.
@@ -226,16 +229,29 @@ class TitsThe3rdWorld(World):
                 self.multiworld.get_location(real_location_name, self.player).place_locked_item(item)
                 remaining_craft_locations.remove(location_name)
 
+    def post_fill(self) -> None:
+        from Utils import visualize_regions
+
+        state = self.multiworld.get_all_state(False)
+        state.update_reachable_regions(self.player)
+        visualize_regions(self.get_region("Menu"), "my_world.puml", show_entrance_names=True, regions_to_highlight=state.reachable_regions[self.player])
+
     def create_items(self) -> None:
         """Define items for Trails in the Sky the 3rd AP"""
         # For now hard code beating Bennu as victory
         chapter_1_item = self.create_item(ItemName.chapter_1_cleared)
         grancel_arena_boss_defeated_item = self.create_item(ItemName.grancel_arena_boss_cleared)
         chapter_2_item = self.create_item(ItemName.chapter_2_cleared)
-        # TODO: change victory condition
+        chapter_3_golden_road_item = self.create_item(ItemName.chapter_3_golden_road_cleared)
+        chapter_3_silver_road_item = self.create_item(ItemName.chapter_3_silver_road_cleared)
+        chapter_3_item = self.create_item(ItemName.chapter_3_cleared)
+
         self.multiworld.get_location(LocationName.chapter1_boss_defeated, self.player).place_locked_item(chapter_1_item)
         self.multiworld.get_location(LocationName.miniboss_grancel_arena, self.player).place_locked_item(grancel_arena_boss_defeated_item)
         self.multiworld.get_location(LocationName.chapter2_boss_defeated, self.player).place_locked_item(chapter_2_item)
+        self.multiworld.get_location(LocationName.chapter3_golden_road_boss_defeated, self.player).place_locked_item(chapter_3_golden_road_item)
+        self.multiworld.get_location(LocationName.chapter3_silver_road_boss_defeated, self.player).place_locked_item(chapter_3_silver_road_item)
+        self.multiworld.get_location(LocationName.chapter3_cleared, self.player).place_locked_item(chapter_3_item)
 
         itempool = deepcopy(default_item_pool)
 
@@ -295,9 +311,12 @@ class TitsThe3rdWorld(World):
         if self.options.victory_condition_option == VictoryConditionOption.option_chapter_1:
             victory_item = ItemName.chapter_1_cleared
             victory_location = LocationName.chapter1_boss_defeated
-        else:
+        elif self.options.victory_condition_option == VictoryConditionOption.option_chapter_2:
             victory_item = ItemName.chapter_2_cleared
             victory_location = LocationName.chapter2_boss_defeated
+        else:
+            victory_item = ItemName.chapter_3_cleared
+            victory_location = LocationName.chapter3_cleared
 
         return victory_item, victory_location
 

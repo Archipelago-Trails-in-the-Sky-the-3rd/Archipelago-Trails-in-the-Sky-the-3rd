@@ -167,7 +167,11 @@ class TitsThe3rdContext(CommonContext):
         game_items, game_items_text = dt_items.parse_item_table(os.path.join(dt_base_folder, "t_item2._dt"), os.path.join(dt_base_folder, "t_ittxt2._dt"))
         last_item = game_items.pop()
         last_text = game_items_text.pop()
-        current_id = 50000
+        current_id = 51000
+
+        item, item_text = dt_items.create_non_local_item(50000, "Augment: Optional Boss Fights")
+        game_items.append(item)
+        game_items_text.append(item_text)
 
         for location, (player, game, item_id) in self.non_local_locations.items():
             item_name = f"{player}'s {self.item_ap_id_to_name[game][item_id]}"
@@ -239,7 +243,6 @@ class TitsThe3rdContext(CommonContext):
 
         game_items.append(last_item)
         game_items_text.append(last_text)
-
 
         dt_items.write_item_table(os.path.join(dt_game_mod_folder, "t_item2._dt"), game_items)
         dt_items.write_item_text_table(os.path.join(dt_game_mod_folder, "t_ittxt2._dt"), game_items_text)
@@ -567,7 +570,11 @@ class TitsThe3rdContext(CommonContext):
                 craft_id = self.slot_data["craft_get_order"][self.game_interface.CHARACTER_ID_TO_NAME[character_id]][craft_idx]
                 result = self.game_interface.give_craft(character_id, craft_id)
             elif meta_data_table[ItemName.area_min_id] <= item_id <= meta_data_table[ItemName.area_max_id]:
-                result = self.game_interface.unlock_area(item_id - meta_data_table[ItemName.area_min_id])
+                area_flag = item_id - meta_data_table[ItemName.area_min_id]
+                if self.game_interface.write_flag(area_flag, True):
+                    result = self.game_interface.give_item(20000 + area_flag, 1)
+                else:
+                    result = False
             elif meta_data_table[ItemName.progressive_weapon_min_id] <= item_id <= meta_data_table[ItemName.progressive_weapon_max_id]:
                 # Figure out how many of this item we've recieved already
                 weapon_idx = 0
@@ -597,6 +604,12 @@ class TitsThe3rdContext(CommonContext):
             # Give Recipe
             elif meta_data_table[ItemName.recipe_min_id] <= item_id <= meta_data_table[ItemName.recipe_max_id]:
                 result = self.game_interface.give_recipe(item_id - meta_data_table[ItemName.recipe_min_id])
+            # Optional Boss Fights Augment
+            elif item_id == 50000:
+                if self.game_interface.write_flag(1280, True):
+                    result = self.game_interface.give_item(50000, 1)
+                else:
+                    result = False
             # Just a normal item
             else:
                 result = self.game_interface.give_item(item_id, 1)

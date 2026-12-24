@@ -18,12 +18,23 @@ class VictoryConditionOption(Choice):
 
     - Chapter 1: Beat Chapter 1 Boss
     - Chapter 2: Beat Chapter 2 Boss
+    - Chapter 3: Beat both Golden and Silver Road Bosses
     """
 
     display_name = "Victory Condition"
-    default = 1
+    default = 2
     option_chapter_1 = 0
     option_chapter_2 = 1
+    option_chapter_3 = 2
+
+
+class OptionalBossFightsOption(Toggle):
+    """
+    Allow progressing through stratums without having to fight required boss, allow direct travel from chapters to chapters as long as the maps are unlocked
+    Bosses will still have their checks and items as normal
+    """
+
+    display_name = "Optional Boss Fights"
 
 
 class ChestItemPoolOptions(Choice):
@@ -35,7 +46,7 @@ class ChestItemPoolOptions(Choice):
     """
 
     display_name = "Treasure Chests Items"
-    default = 0
+    default = 1
     option_vanilla_shuffle = 0
     option_completely_random = 1
 
@@ -69,6 +80,10 @@ class FirstStartingCharacter(Choice):
     option_kevin = 8
     option_julia = 13
     option_ries = 14
+    option_joshua = 1
+    option_kloe = 4
+    option_olivier = 3
+    option_zin = 7
 
 
 class SecondStartingCharacter(Choice):
@@ -85,6 +100,10 @@ class SecondStartingCharacter(Choice):
     option_kevin = 8
     option_julia = 13
     option_ries = 14
+    option_joshua = 1
+    option_kloe = 4
+    option_olivier = 3
+    option_zin = 7
 
 
 class SealingStoneCharactersOptions(Choice):
@@ -114,7 +133,7 @@ class CharacterStartingQuartzOptions(Choice):
     """
 
     display_name = "Character Starting Quartz"
-    default = 1
+    default = 3
     option_vanilla = 0
     option_vanilla_shuffle = 1
     option_random_quartz = 2
@@ -167,6 +186,7 @@ class TitsThe3rdOptions(PerGameCommonOptions):
     """Trails in the Sky the 3rd options Definition"""
     name_spoiler_option: NameSpoilerOption
     victory_condition_option: VictoryConditionOption
+    optional_boss_fights_option: OptionalBossFightsOption
     chest_itempool_option: ChestItemPoolOptions
     starting_character_option: StartingCharactersOptions
     first_starting_character: FirstStartingCharacter
